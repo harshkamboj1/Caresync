@@ -33,6 +33,8 @@ const Dashboard = () => {
                                 
                                 <Link to="/appointments" className="text-slate-500 hover:text-slate-900 font-medium border-b-2 border-transparent hover:border-slate-300 px-1 py-5 transition-colors">Appointments</Link>
                                 <Link to="/prescriptions" className="text-slate-500 hover:text-slate-900 font-medium border-b-2 border-transparent hover:border-slate-300 px-1 py-5 transition-colors">Prescriptions</Link>
+                                <Link to="/bills" className="text-slate-500 hover:text-slate-900 font-medium border-b-2 border-transparent hover:border-slate-300 px-1 py-5 transition-colors">Billing</Link>
+                                <Link to="/lab-reports" className="text-slate-500 hover:text-slate-900 font-medium border-b-2 border-transparent hover:border-slate-300 px-1 py-5 transition-colors">Lab Reports</Link>
                             </nav>
                         </div>
                         <div className="flex items-center space-x-4">

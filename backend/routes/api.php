@@ -7,6 +7,8 @@ use App\Http\Controllers\PatientController;
 use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\PrescriptionController;
+use App\Http\Controllers\BillController;
+use App\Http\Controllers\LabReportController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -24,4 +26,8 @@ Route::middleware('auth:sanctum')->group(function () {
     // Appointments & Prescriptions
     Route::apiResource('appointments', AppointmentController::class)->only(['index', 'store', 'update']);
     Route::apiResource('prescriptions', PrescriptionController::class)->only(['index', 'store']);
+    
+    // Billing & Lab Reports
+    Route::apiResource('bills', BillController::class)->only(['index', 'store', 'update']);
+    Route::apiResource('lab-reports', LabReportController::class)->only(['index', 'store']);
 });

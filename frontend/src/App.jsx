@@ -8,6 +8,8 @@ import Patients from './pages/Patients';
 import Doctors from './pages/Doctors';
 import Appointments from './pages/Appointments';
 import Prescriptions from './pages/Prescriptions';
+import Bills from './pages/Bills';
+import LabReports from './pages/LabReports';
 
 const ProtectedRoute = ({ children }) => {
     const { user, loading } = useContext(AuthContext);
@@ -52,6 +54,16 @@ function App() {
                     <Route path="/prescriptions" element={
                         <ProtectedRoute>
                             <Prescriptions />
+                        </ProtectedRoute>
+                    } />
+                    <Route path="/bills" element={
+                        <ProtectedRoute>
+                            <Bills />
+                        </ProtectedRoute>
+                    } />
+                    <Route path="/lab-reports" element={
+                        <ProtectedRoute>
+                            <LabReports />
                         </ProtectedRoute>
                     } />
                     <Route path="/" element={<Navigate to="/dashboard" />} />
