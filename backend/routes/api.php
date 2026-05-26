@@ -19,6 +19,9 @@ Route::middleware('auth:sanctum')->group(function () {
     });
     Route::post('/logout', [AuthController::class, 'logout']);
     
+    // Dashboard Stats
+    Route::get('/dashboard/stats', [App\Http\Controllers\DashboardController::class, 'index']);
+    
     // Core Modules
     Route::apiResource('patients', PatientController::class);
     Route::apiResource('doctors', DoctorController::class);
