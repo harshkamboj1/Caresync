@@ -8,8 +8,20 @@ const Register = () => {
         name: '', 
         email: '', 
         password: '',
-        role: 'patient' // default
+        role: 'patient',
+        specialization: '',
+        experience_years: '',
+        bio: '',
+        profile_photo: ''
     });
+
+    const specializations = [
+        "General Physician", "Dermatologist", "Cardiologist", "Neurologist", "Pediatrician",
+        "Orthopedic Surgeon", "Psychiatrist", "Gastroenterologist", "Ophthalmologist",
+        "ENT Specialist", "Gynecologist", "Oncologist", "Endocrinologist", "Urologist",
+        "Pulmonologist", "Nephrologist", "Rheumatologist", "Allergist/Immunologist",
+        "Infectious Disease Specialist", "Plastic Surgeon", "Radiologist"
+    ];
     const [error, setError] = useState('');
 
     const handleChange = (e) => {
@@ -106,6 +118,59 @@ const Register = () => {
                                 <option value="admin">Administrator</option>
                             </select>
                         </div>
+
+                        {userData.role === 'doctor' && (
+                            <div className="space-y-5 p-4 bg-blue-50/50 border border-blue-100 rounded-xl">
+                                <div>
+                                    <label className="block text-sm font-semibold text-slate-700 mb-2">Specialization</label>
+                                    <select 
+                                        name="specialization" 
+                                        value={userData.specialization}
+                                        onChange={handleChange}
+                                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all duration-200 bg-white text-slate-900 appearance-none"
+                                        required={userData.role === 'doctor'}
+                                    >
+                                        <option value="" disabled>Select Specialization</option>
+                                        {specializations.map(spec => (
+                                            <option key={spec} value={spec}>{spec}</option>
+                                        ))}
+                                    </select>
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-semibold text-slate-700 mb-2">Experience (Years)</label>
+                                    <input 
+                                        type="number" 
+                                        name="experience_years" 
+                                        value={userData.experience_years} 
+                                        onChange={handleChange}
+                                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all duration-200 bg-white text-slate-900"
+                                        placeholder="e.g. 5"
+                                        min="0"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-semibold text-slate-700 mb-2">Profile Photo URL</label>
+                                    <input 
+                                        type="url" 
+                                        name="profile_photo" 
+                                        value={userData.profile_photo} 
+                                        onChange={handleChange}
+                                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all duration-200 bg-white text-slate-900"
+                                        placeholder="https://example.com/photo.jpg"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-semibold text-slate-700 mb-2">Professional Bio</label>
+                                    <textarea 
+                                        name="bio" 
+                                        value={userData.bio} 
+                                        onChange={handleChange}
+                                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all duration-200 bg-white text-slate-900 resize-none h-24"
+                                        placeholder="Tell patients about your expertise..."
+                                    ></textarea>
+                                </div>
+                            </div>
+                        )}
 
                         <button 
                             type="submit" 

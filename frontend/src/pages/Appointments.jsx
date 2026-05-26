@@ -22,6 +22,15 @@ const Appointments = () => {
         fetchAppointments();
     }, []);
 
+    const handleUpdateStatus = async (id, status) => {
+        try {
+            await api.put(`/appointments/${id}`, { status });
+            setAppointments(appointments.map(apt => apt.id === id ? { ...apt, status } : apt));
+        } catch (error) {
+            console.error("Failed to update status", error);
+        }
+    };
+
     return (
         <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8">
             <div className="max-w-7xl mx-auto">
@@ -64,13 +73,21 @@ const Appointments = () => {
                                                 {apt.reason || 'N/A'}
                                             </td>
                                             <td className="px-6 py-4 whitespace-nowrap">
-                                                <span className={`px-2.5 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                                                    apt.status === 'approved' ? 'bg-green-100 text-green-800' :
-                                                    apt.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
-                                                    'bg-slate-100 text-slate-800'
-                                                }`}>
-                                                    {apt.status}
-                                                </span>
+                                                {user?.role === 'doctor' && apt.status === 'pending' ? (
+                                                    <div className="flex space-x-2">
+                                                        <button onClick={() => handleUpdateStatus(apt.id, 'approved')} className="text-xs font-semibold bg-green-100 text-green-700 px-3 py-1.5 rounded-lg hover:bg-green-200 transition-colors">Accept</button>
+                                                        <button onClick={() => handleUpdateStatus(apt.id, 'cancelled')} className="text-xs font-semibold bg-red-100 text-red-700 px-3 py-1.5 rounded-lg hover:bg-red-200 transition-colors">Reject</button>
+                                                    </div>
+                                                ) : (
+                                                    <span className={`px-2.5 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                                                        apt.status === 'approved' ? 'bg-green-100 text-green-800' :
+                                                        apt.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                                                        apt.status === 'cancelled' ? 'bg-red-100 text-red-800' :
+                                                        'bg-slate-100 text-slate-800'
+                                                    }`}>
+                                                        {apt.status}
+                                                    </span>
+                                                )}
                                             </td>
                                         </tr>
                                     ))

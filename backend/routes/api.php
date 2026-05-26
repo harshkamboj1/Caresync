@@ -33,4 +33,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Billing & Lab Reports
     Route::apiResource('bills', BillController::class)->only(['index', 'store', 'update']);
     Route::apiResource('lab-reports', LabReportController::class)->only(['index', 'store']);
+    
+    // Reviews
+    Route::apiResource('reviews', App\Http\Controllers\ReviewController::class)->only(['index', 'store']);
 });

@@ -15,7 +15,11 @@ class AuthController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8',
-            'role' => 'nullable|string|in:admin,doctor,nurse,patient'
+            'role' => 'nullable|string|in:admin,doctor,nurse,patient',
+            'specialization' => 'required_if:role,doctor|string',
+            'experience_years' => 'nullable|integer',
+            'bio' => 'nullable|string',
+            'profile_photo' => 'nullable|string'
         ]);
 
         $user = User::create([
@@ -24,6 +28,16 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
             'role' => $request->role ?? 'patient'
         ]);
+
+        if ($user->role === 'doctor') {
+            \App\Models\Doctor::create([
+                'user_id' => $user->id,
+                'specialization' => $request->specialization,
+                'experience_years' => $request->experience_years ?? 0,
+                'bio' => $request->bio,
+                'profile_photo' => $request->profile_photo
+            ]);
+        }
 
         $token = $user->createToken('auth_token')->plainTextToken;
 

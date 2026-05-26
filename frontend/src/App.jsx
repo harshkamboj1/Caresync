@@ -6,6 +6,7 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Patients from './pages/Patients';
 import Doctors from './pages/Doctors';
+import DoctorProfile from './pages/DoctorProfile';
 import Appointments from './pages/Appointments';
 import Prescriptions from './pages/Prescriptions';
 import Bills from './pages/Bills';
@@ -44,6 +45,11 @@ function App() {
                     <Route path="/doctors" element={
                         <RoleRoute allowedRoles={['admin', 'patient', 'nurse']}>
                             <Doctors />
+                        </RoleRoute>
+                    } />
+                    <Route path="/doctors/:id" element={
+                        <RoleRoute allowedRoles={['admin', 'patient', 'nurse']}>
+                            <DoctorProfile />
                         </RoleRoute>
                     } />
                     <Route path="/appointments" element={

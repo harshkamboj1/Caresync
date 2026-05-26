@@ -21,9 +21,18 @@ class AppointmentController extends Controller
     {
         $request->validate([
             'doctor_id' => 'required|exists:users,id',
-            'appointment_date' => 'required|date',
+            'appointment_date' => 'required|date|after:now',
             'reason' => 'nullable|string'
         ]);
+
+        $conflict = Appointment::where('doctor_id', $request->doctor_id)
+            ->where('appointment_date', $request->appointment_date)
+            ->whereIn('status', ['pending', 'approved'])
+            ->exists();
+        
+        if ($conflict) {
+            return response()->json(['message' => 'The doctor is already booked at this time.'], 422);
+        }
 
         $appointment = Appointment::create([
             'patient_id' => $request->user()->id,
