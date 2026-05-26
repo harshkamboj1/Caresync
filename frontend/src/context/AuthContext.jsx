@@ -2,6 +2,7 @@ import { createContext, useState, useEffect } from 'react';
 import api from '../api/axios';
 import { useNavigate } from 'react-router-dom';
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
@@ -17,6 +18,7 @@ export const AuthProvider = ({ children }) => {
                     const response = await api.get('/user');
                     setUser(response.data);
                 } catch (error) {
+                    console.error("Auth check failed:", error);
                     localStorage.removeItem('token');
                     setUser(null);
                 }

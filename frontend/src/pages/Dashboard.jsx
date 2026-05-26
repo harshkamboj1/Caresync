@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 
 const Dashboard = () => {
     const { user, logout } = useContext(AuthContext);
@@ -30,6 +30,9 @@ const Dashboard = () => {
                                 {['admin', 'patient', 'nurse'].includes(user?.role) && (
                                     <Link to="/doctors" className="text-slate-500 hover:text-slate-900 font-medium border-b-2 border-transparent hover:border-slate-300 px-1 py-5 transition-colors">Doctors</Link>
                                 )}
+                                
+                                <Link to="/appointments" className="text-slate-500 hover:text-slate-900 font-medium border-b-2 border-transparent hover:border-slate-300 px-1 py-5 transition-colors">Appointments</Link>
+                                <Link to="/prescriptions" className="text-slate-500 hover:text-slate-900 font-medium border-b-2 border-transparent hover:border-slate-300 px-1 py-5 transition-colors">Prescriptions</Link>
                             </nav>
                         </div>
                         <div className="flex items-center space-x-4">

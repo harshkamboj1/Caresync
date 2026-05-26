@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\DoctorController;
+use App\Http\Controllers\AppointmentController;
+use App\Http\Controllers\PrescriptionController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -15,7 +17,11 @@ Route::middleware('auth:sanctum')->group(function () {
     });
     Route::post('/logout', [AuthController::class, 'logout']);
     
-    // RBAC routes can be added like ->middleware('role:admin,doctor')
+    // Core Modules
     Route::apiResource('patients', PatientController::class);
     Route::apiResource('doctors', DoctorController::class);
+    
+    // Appointments & Prescriptions
+    Route::apiResource('appointments', AppointmentController::class)->only(['index', 'store', 'update']);
+    Route::apiResource('prescriptions', PrescriptionController::class)->only(['index', 'store']);
 });

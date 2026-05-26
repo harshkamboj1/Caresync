@@ -6,6 +6,8 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Patients from './pages/Patients';
 import Doctors from './pages/Doctors';
+import Appointments from './pages/Appointments';
+import Prescriptions from './pages/Prescriptions';
 
 const ProtectedRoute = ({ children }) => {
     const { user, loading } = useContext(AuthContext);
@@ -41,6 +43,16 @@ function App() {
                         <RoleRoute allowedRoles={['admin', 'patient', 'nurse']}>
                             <Doctors />
                         </RoleRoute>
+                    } />
+                    <Route path="/appointments" element={
+                        <ProtectedRoute>
+                            <Appointments />
+                        </ProtectedRoute>
+                    } />
+                    <Route path="/prescriptions" element={
+                        <ProtectedRoute>
+                            <Prescriptions />
+                        </ProtectedRoute>
                     } />
                     <Route path="/" element={<Navigate to="/dashboard" />} />
                 </Routes>
