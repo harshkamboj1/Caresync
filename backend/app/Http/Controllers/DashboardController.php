@@ -16,10 +16,10 @@ class DashboardController extends Controller
         $stats = [];
 
         if ($user->role === 'patient') {
-            $stats['appointments'] = Appointment::where('patient_id', $user->id)->count();
-            $stats['unpaid_bills'] = Bill::where('patient_id', $user->id)->where('status', 'unpaid')->count();
+            $stats['appointments'] = Appointment::where('patient_id', (string) $user->id)->count();
+            $stats['unpaid_bills'] = Bill::where('patient_id', (string) $user->id)->where('status', 'unpaid')->count();
         } elseif ($user->role === 'doctor') {
-            $stats['appointments'] = Appointment::where('doctor_id', $user->id)->count();
+            $stats['appointments'] = Appointment::where('doctor_id', (string) $user->id)->count();
             $stats['patients'] = Patient::count(); 
         } else {
             $stats['total_patients'] = Patient::count();

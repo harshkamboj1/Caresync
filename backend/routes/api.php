@@ -15,14 +15,18 @@ Route::post('/login', [AuthController::class, 'login']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', function (Request $request) {
-        return $request->user();
+        $user = $request->user();
+        $user->load(['doctor', 'patient']);
+        return $user;
     });
     Route::post('/logout', [AuthController::class, 'logout']);
+    Route::post('/profile', [AuthController::class, 'updateProfile']);
     
     // Dashboard Stats
     Route::get('/dashboard/stats', [App\Http\Controllers\DashboardController::class, 'index']);
     
     // Core Modules
+    Route::get('/patients/{patient}/history', [PatientController::class, 'history']);
     Route::apiResource('patients', PatientController::class);
     Route::apiResource('doctors', DoctorController::class);
     
@@ -36,4 +40,9 @@ Route::middleware('auth:sanctum')->group(function () {
     
     // Reviews
     Route::apiResource('reviews', App\Http\Controllers\ReviewController::class)->only(['index', 'store']);
+
+    // Notifications
+    Route::get('/notifications', [App\Http\Controllers\NotificationController::class, 'index']);
+    Route::put('/notifications/{notification}/read', [App\Http\Controllers\NotificationController::class, 'markAsRead']);
+    Route::put('/notifications/read-all', [App\Http\Controllers\NotificationController::class, 'markAllAsRead']);
 });

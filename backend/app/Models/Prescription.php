@@ -2,14 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use MongoDB\Laravel\Eloquent\Model;
 
 class Prescription extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'appointment_id', 'patient_id', 'doctor_id', 'medicine_details', 'dosage', 'instructions'
+        'appointment_id', 'patient_id', 'doctor_id', 'medicine_details', 'dosage', 'instructions', 'diagnosis'
     ];
 
     public function appointment()

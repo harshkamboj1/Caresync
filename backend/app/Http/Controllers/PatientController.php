@@ -9,6 +9,20 @@ class PatientController extends Controller
 {
     public function index()
     {
+        // On-the-fly database healing: ensure every User with role 'patient' has an associated Patient profile
+        $patientUsers = \App\Models\User::where('role', 'patient')->get();
+        foreach ($patientUsers as $u) {
+            Patient::firstOrCreate(
+                ['user_id' => $u->id],
+                [
+                    'phone' => 'N/A',
+                    'blood_group' => 'Unspecified',
+                    'address' => '',
+                    'date_of_birth' => null
+                ]
+            );
+        }
+
         return Patient::with('user')->get();
     }
 
@@ -43,5 +57,30 @@ class PatientController extends Controller
     {
         $patient->delete();
         return response()->json(['message' => 'Patient deleted successfully']);
+    }
+
+    public function history(Patient $patient)
+    {
+        $patient->load('user');
+
+        $appointments = \App\Models\Appointment::with('doctor')
+            ->where('patient_id', $patient->user_id)
+            ->orderBy('appointment_date', 'desc')
+            ->get();
+
+        $prescriptions = \App\Models\Prescription::with(['doctor', 'appointment'])
+            ->where('patient_id', $patient->user_id)
+            ->get();
+
+        $labReports = \App\Models\LabReport::with('doctor')
+            ->where('patient_id', $patient->user_id)
+            ->get();
+
+        return response()->json([
+            'patient' => $patient,
+            'appointments' => $appointments,
+            'prescriptions' => $prescriptions,
+            'lab_reports' => $labReports
+        ]);
     }
 }

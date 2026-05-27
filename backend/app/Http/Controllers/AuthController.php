@@ -16,10 +16,12 @@ class AuthController extends Controller
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8',
             'role' => 'nullable|string|in:admin,doctor,nurse,patient',
-            'specialization' => 'required_if:role,doctor|string',
+            'specialization' => 'nullable|required_if:role,doctor|string',
             'experience_years' => 'nullable|integer',
             'bio' => 'nullable|string',
-            'profile_photo' => 'nullable|string'
+            'qualification' => 'nullable|string',
+            'phone' => 'nullable|required_if:role,patient|string',
+            'blood_group' => 'nullable|required_if:role,patient|string|in:A+,A-,B+,B-,AB+,AB-,O+,O-'
         ]);
 
         $user = User::create([
@@ -35,10 +37,19 @@ class AuthController extends Controller
                 'specialization' => $request->specialization,
                 'experience_years' => $request->experience_years ?? 0,
                 'bio' => $request->bio,
-                'profile_photo' => $request->profile_photo
+                'qualification' => $request->qualification
+            ]);
+        } elseif ($user->role === 'patient') {
+            \App\Models\Patient::create([
+                'user_id' => $user->id,
+                'phone' => $request->phone,
+                'blood_group' => $request->blood_group,
+                'address' => '',
+                'date_of_birth' => null
             ]);
         }
 
+        $user->load(['doctor', 'patient']);
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
@@ -63,6 +74,7 @@ class AuthController extends Controller
             ]);
         }
 
+        $user->load(['doctor', 'patient']);
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
@@ -76,5 +88,70 @@ class AuthController extends Controller
     {
         $request->user()->currentAccessToken()->delete();
         return response()->json(['message' => 'Logged out successfully']);
+    }
+
+    public function updateProfile(Request $request)
+    {
+        $user = $request->user();
+
+        $rules = [
+            'name' => 'required|string|max:255',
+            'profile_photo' => 'nullable|file|image|max:5120', // max 5MB
+        ];
+
+        if ($user->role === 'doctor') {
+            $rules = array_merge($rules, [
+                'specialization' => 'nullable|string',
+                'experience_years' => 'nullable|integer',
+                'bio' => 'nullable|string',
+                'qualification' => 'nullable|string',
+            ]);
+        } elseif ($user->role === 'patient') {
+            $rules = array_merge($rules, [
+                'phone' => 'nullable|string',
+                'blood_group' => 'nullable|string',
+                'address' => 'nullable|string',
+                'date_of_birth' => 'nullable|date',
+            ]);
+        }
+
+        $request->validate($rules);
+
+        $user->name = $request->name;
+
+        if ($request->hasFile('profile_photo')) {
+            $file = $request->file('profile_photo');
+            $path = $file->store('profile_photos', 'public');
+            $user->profile_photo = asset('storage/' . $path);
+        }
+
+        $user->save();
+
+        if ($user->role === 'doctor') {
+            $doctor = \App\Models\Doctor::firstOrCreate(['user_id' => $user->id]);
+            $doctor->update([
+                'specialization' => $request->specialization,
+                'experience_years' => $request->experience_years ? (int)$request->experience_years : 0,
+                'bio' => $request->bio,
+                'qualification' => $request->qualification,
+                'profile_photo' => $user->profile_photo
+            ]);
+        } elseif ($user->role === 'patient') {
+            $patient = \App\Models\Patient::firstOrCreate(['user_id' => $user->id]);
+            $patient->update([
+                'phone' => $request->phone,
+                'blood_group' => $request->blood_group,
+                'address' => $request->address,
+                'date_of_birth' => $request->date_of_birth,
+                'profile_photo' => $user->profile_photo
+            ]);
+        }
+
+        $user->load(['doctor', 'patient']);
+
+        return response()->json([
+            'message' => 'Profile updated successfully',
+            'user' => $user
+        ]);
     }
 }

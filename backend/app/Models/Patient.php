@@ -2,14 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use MongoDB\Laravel\Eloquent\Model;
 
 class Patient extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'date_of_birth', 'gender', 'phone', 'address', 'blood_group', 'emergency_contact'
+        'user_id', 'date_of_birth', 'gender', 'phone', 'address', 'blood_group', 'emergency_contact', 'profile_photo'
     ];
 
     public function user()

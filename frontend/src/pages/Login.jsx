@@ -24,11 +24,26 @@ const Login = () => {
     return (
         <div className="flex min-h-screen bg-white">
             {/* Left side panel */}
-            <div className="hidden lg:flex lg:w-1/2 relative bg-gradient-to-br from-blue-600 to-indigo-900 items-center justify-center p-12 overflow-hidden">
-                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center opacity-20 mix-blend-overlay"></div>
-                <div className="relative z-10 text-white max-w-lg text-center">
-                    <h1 className="text-5xl font-bold mb-6 tracking-tight">CareSync<br/><span className="text-blue-300">Hospital System</span></h1>
-                    <p className="text-xl text-blue-100 font-light leading-relaxed">Streamlining healthcare management for a better tomorrow. Secure, efficient, and patient-focused.</p>
+            <div className="hidden lg:flex lg:w-1/2 relative bg-slate-950 items-center justify-center p-12 overflow-hidden">
+                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center opacity-30"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-slate-950/50 to-transparent"></div>
+                <div className="relative z-10 text-white max-w-2xl text-center">
+                    <div className="mb-8 inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-400/20 to-teal-500/20 backdrop-blur-xl border border-emerald-500/30 shadow-[0_0_30px_rgba(16,185,129,0.2)]">
+                        <svg className="w-10 h-10 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    </div>
+                    <h1 className="text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight leading-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300">
+                        Healing Hands.<br/>Digital Minds.
+                    </h1>
+                    <p className="text-lg lg:text-xl text-slate-300 font-light leading-relaxed mb-8">
+                        Welcome to <span className="font-semibold text-emerald-400">MedConnect</span>, the premier ecosystem dedicated to modernizing healthcare. We bridge the gap between exceptional medical professionals and patients in need, providing a secure, seamless, and intelligent digital platform for managing health records and appointments.
+                    </p>
+                    
+                    <div className="flex items-center justify-center space-x-6 text-sm text-slate-400 font-medium">
+                        <div className="flex items-center"><span className="w-2 h-2 rounded-full bg-emerald-500 mr-2 shadow-[0_0_10px_rgba(16,185,129,0.8)]"></span> Secure</div>
+                        <div className="flex items-center"><span className="w-2 h-2 rounded-full bg-teal-500 mr-2 shadow-[0_0_10px_rgba(20,184,166,0.8)]"></span> Fast</div>
+                        <div className="flex items-center"><span className="w-2 h-2 rounded-full bg-cyan-500 mr-2 shadow-[0_0_10px_rgba(6,182,212,0.8)]"></span> Reliable</div>
+                    </div>
                 </div>
             </div>
 
@@ -54,7 +69,7 @@ const Login = () => {
                                 name="email" 
                                 value={credentials.email} 
                                 onChange={handleChange}
-                                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all duration-200 bg-slate-50 focus:bg-white text-slate-900"
+                                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all duration-200 bg-slate-50 focus:bg-white text-slate-900"
                                 placeholder="Enter your email"
                                 required 
                             />
@@ -66,7 +81,7 @@ const Login = () => {
                                 name="password" 
                                 value={credentials.password} 
                                 onChange={handleChange}
-                                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all duration-200 bg-slate-50 focus:bg-white text-slate-900"
+                                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all duration-200 bg-slate-50 focus:bg-white text-slate-900"
                                 placeholder="••••••••"
                                 required 
                             />
@@ -74,15 +89,15 @@ const Login = () => {
                         
                         <div className="flex items-center justify-between mt-4">
                             <label className="flex items-center cursor-pointer">
-                                <input type="checkbox" className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer" />
+                                <input type="checkbox" className="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
                                 <span className="ml-2 text-sm text-slate-600">Remember me</span>
                             </label>
-                            <a href="#" className="text-sm font-medium text-blue-600 hover:text-blue-500">Forgot password?</a>
+                            <a href="#" className="text-sm font-medium text-emerald-600 hover:text-emerald-500">Forgot password?</a>
                         </div>
 
                         <button 
                             type="submit" 
-                            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-xl shadow-lg shadow-blue-600/30 transition-all duration-200 active:scale-[0.98]"
+                            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 rounded-xl shadow-lg shadow-emerald-600/30 transition-all duration-200 active:scale-[0.98]"
                         >
                             Sign in
                         </button>
@@ -90,7 +105,7 @@ const Login = () => {
 
                     <p className="mt-8 text-center text-sm text-slate-600">
                         Don't have an account?{' '}
-                        <Link to="/register" className="font-semibold text-blue-600 hover:text-blue-500 transition-colors">
+                        <Link to="/register" className="font-semibold text-emerald-600 hover:text-emerald-500 transition-colors">
                             Sign up
                         </Link>
                     </p>
