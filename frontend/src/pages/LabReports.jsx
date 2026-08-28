@@ -101,7 +101,8 @@ const LabReports = () => {
 
     const getFileUrl = (path) => {
         if (!path) return null;
-        return `http://localhost:8000/storage/${path}`;
+        const baseUrl = import.meta.env.VITE_API_BASE_URL ? import.meta.env.VITE_API_BASE_URL.replace('/api', '') : 'http://localhost:8000';
+        return `${baseUrl}/storage/${path}`;
     };
 
     return (

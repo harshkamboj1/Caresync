@@ -1,0 +1,52 @@
+services:
+  # ----------------------------------------
+  # Backend: Laravel Application (Docker)
+  # ----------------------------------------
+  - type: web
+    name: care-sync-backend
+    env: docker
+    rootDir: backend
+    plan: free # Can be upgraded to starter
+    envVars:
+      - key: APP_NAME
+        value: CareSync
+      - key: APP_ENV
+        value: production
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_DEBUG
+        value: false
+      - key: APP_URL
+        # This points to the backend's Render URL
+        value: https://care-sync-backend.onrender.com
+      - key: FRONTEND_URL
+        # The frontend URL to allow CORS (update if frontend name changes)
+        value: https://care-sync-frontend.onrender.com
+      - key: DB_CONNECTION
+        value: mongodb
+      - key: MONGODB_URI
+        sync: false # Set this securely in the Render Dashboard (e.g., MongoDB Atlas URI)
+      - key: MONGODB_DATABASE
+        value: caresync
+      - key: LOG_CHANNEL
+        value: stderr # Recommended for Docker/Render
+
+  # ----------------------------------------
+  # Frontend: React Application (Static Site)
+  # ----------------------------------------
+  - type: web
+    name: care-sync-frontend
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    publishPath: dist
+    plan: free
+    envVars:
+      - key: VITE_API_BASE_URL
+        # URL of the deployed backend
+        value: https://care-sync-backend.onrender.com/api
+    # Redirect all requests to index.html for React Router
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
